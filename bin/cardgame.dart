@@ -9,7 +9,9 @@ void main(List<String> arguments) {
   List<Player> players = [p0,p1,p2,p3];
   Round round1 = Round(1,players);
 
-  round1.playRound();
+  //round1.playRound();
+  Game game = Game(players);
+  game.run();
 
 
 

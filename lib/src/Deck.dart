@@ -3,17 +3,23 @@ import "Suite.dart";
 
 class Deck{
     List<Card> cards = [];
-    Deck(){
+    
+    Deck._(){
         for (Suite suite in Suite.values){
             for( int value=2;value<=14;value++){
                 cards.add(Card(value,suite));
             }
         }
-        shuffle();
     }
 
     void shuffle(){
         cards.shuffle();
+    }
+
+    factory Deck(){
+        Deck deck = Deck._();
+        deck.shuffle();
+        return deck;
     }
 
     Card draw(){

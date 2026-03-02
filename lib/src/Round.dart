@@ -37,7 +37,8 @@ class Round{
 
     void collectBids() {
         for (Player p in players) {
-            stdout.write('Player ${p.id}, enter your bid: ');
+            print('Player ${p.id}, enter your bid: ');
+            print('Your hand: ${p.playerhand}');
             int bid = int.parse(stdin.readLineSync()!);
             player_bids[p.id] = bid;
         }
@@ -45,12 +46,21 @@ class Round{
     }
 
     void playRound(){
-        collectBids();
         for(int i =0;i<round_number;i++){
             play_one_trick();
         }
         print("Succesfully ended this round");
         print("Bets reminder: ${player_bids}");
         print("Tricks won per player: ${tricks_won}");
+    }
+
+    List<Player> whoLost(){
+        List<Player> lost_list = [];
+        for (Player p in players){
+            if (tricks_won[p.id] != player_bids[p.id]){
+                lost_list.add(p);
+            }
+        }
+        return lost_list;
     }
 }
